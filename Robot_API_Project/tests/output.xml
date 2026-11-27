@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-11-27T21:58:25.572044" rpa="false" schemaversion="5">
+<suite id="s1" name="Test 2" source="C:\PythonProject\Robot_API_Project\tests\test_2.robot">
+<kw name="Create API Session" owner="equipment_keywords" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-11-27T21:58:25.873593" level="INFO">Creating Session using : alias=Equipment_API, url=http://127.0.0.1:5000, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>Equipment_API</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-11-27T21:58:25.873593" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-11-27T21:58:25.873593" elapsed="0.000000"/>
+</kw>
+<test id="s1-t1" name="TC1_GETAll" line="6">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Test1 Started</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-11-27T21:58:25.873593" elapsed="0.000000"/>
+</kw>
+<kw name="Get All Equipment" owner="equipment_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-11-27T21:58:25.887611" level="INFO">GET Request : url=http://127.0.0.1:5000/api/equipment 
+ path_url=/api/equipment 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-11-27T21:58:25.888619" level="INFO">GET Response : url=http://127.0.0.1:5000/api/equipment 
+ status=200, reason=OK 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Fri, 27 Nov 2026 08:58:25 GMT', 'Content-Type': 'application/json', 'Content-Length': '2188', 'Connection': 'close'} 
+ body=[
+  {
+    "id": 101,
+    "name": "Flight Control Unit",
+    "status": "Operational",
+    "type": "FCU"
+  },
+  {
+    "id": 102,
+    "name": "Navigational System",
+    "status": "Operational",
+    "type": "NS"
+  },
+  {
+    "id": 103,
+    "name": "Weather Radar",
+    "status": "Operational",
+    "type": "WXR"
+  },
+  {
+    "id": 104,
+    "name": "Air Data Computer",
+    "status": "Maintenance",
+    "type": "ADC"
+  },
+  {
+    "id": 105,
+    "name": "Flight Management System",
+    "status": "Operational",
+    "type": "FMS"
+  },
+  {
+    "id": 106,
+    "name": "Autopilot System",
+    "status": "Operational",
+    "type": "AP"
+  },
+  {
+    "id": 107,
+    "name": "Traffic Collision Avoidance System",
+    "status": "Operational",
+    "type": "TCAS"
+  },
+  {
+    "id": 108,
+    "name": "Ground Proximity Warning System",
+    "status": "Fault",
+    "type": "GPWS"
+  },
+  {
+    "id": 109,
+    "name": "Instrument Landing System",
+    "status": "Operational",
+    "type": "ILS"
+  },
+  {
+    "id": 110,
+    "name": "VHF Communication Radio",
+    "status": "Operational",
+    "type": "VHF"
+  },
+  {
+    "id": 111,
+    "name": "Transponder",
+    "status": "Operational",
+    "type": "XPDR"
+  },
+  {
+    "id": 112,
+    "name": "Inertial Reference System",
+    "status": "Maintenance",
+    "type": "IRS"
+  },
+  {
+    "id": 113,
+    "name": "Global Navigation Satellite System",
+    "status": "Operational",
+    "type": "GNSS"
+  },
+  {
+    "id": 114,
+    "name": "Engine Control Unit",
+    "status": "Operational",
+    "type": "ECU"
+  },
+  {
+    "id": 115,
+    "name": "Fuel Management System",
+    "status": "Operational",
+    "type": "FUEL"
+  },
+  {
+    "id": 116,
+    "name": "Hydraulic Control System",
+    "status": "Operational",
+    "type": "HYD"
+  },
+  {
+    "id": 117,
+    "name": "Electrical Power System",
+    "status": "Operational",
+    "type": "EPS"
+  },
+  {
+    "id": 118,
+    "name": "Cabin Pressure Control",
+    "status": "Maintenance",
+    "type": "CPC"
+  },
+  {
+    "id": 119,
+    "name": "Landing Gear Control Unit",
+    "status": "Operational",
+    "type": "LGCU"
+  },
+  {
+    "id": 120,
+    "name": "Fire Detection System",
+    "status": "Operational",
+    "type": "FDS"
+  }
+]
+ 
+ </msg>
+<msg time="2026-11-27T21:58:25.888619" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Equipment_API</arg>
+<arg>/api/equipment</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-11-27T21:58:25.873593" elapsed="0.015026"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-11-27T21:58:25.888619" elapsed="0.000000"/>
+</return>
+<msg time="2026-11-27T21:58:25.888619" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<status status="PASS" start="2026-11-27T21:58:25.873593" elapsed="0.016019"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-11-27T21:58:25.890611" level="INFO">${Data} = [{'id': 101, 'name': 'Flight Control Unit', 'status': 'Operational', 'type': 'FCU'}, {'id': 102, 'name': 'Navigational System', 'status': 'Operational', 'type': 'NS'}, {'id': 103, 'name': 'Weather Rad...</msg>
+<var>${Data}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-11-27T21:58:25.889612" elapsed="0.000999"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-11-27T21:58:25.891613" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-11-27T21:58:25.891613" elapsed="0.000000"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-11-27T21:58:25.892609" level="INFO">Length is 20.</msg>
+<arg>${Data}</arg>
+<arg>20</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-11-27T21:58:25.892609" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-11-27T21:58:25.873593" elapsed="0.020016"/>
+</test>
+<status status="PASS" start="2026-11-27T21:58:25.575037" elapsed="0.318572"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test 2" id="s1" pass="1" fail="0" skip="0">Test 2</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

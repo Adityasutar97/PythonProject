@@ -10,7 +10,7 @@ with open(BASE_DIR.parent.parent / "config" / "equipment.json", "r") as file:
 app = Flask(__name__)
 
 
-@app.get("/api/equipments")
+@app.get("/api/equipment")
 def get_equipment():
     return jsonify(equipment), 200
  
